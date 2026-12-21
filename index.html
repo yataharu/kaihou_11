@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>会計報告 2025/10</title>
+
+<style>
+    body {
+        margin: 0;
+        background: #f5f5f5;
+        text-align: center;
+    }
+
+    .table-container {
+        position: relative;
+        width: 100%;
+        max-width: 1000px;
+        margin: auto;
+    }
+
+    .table-container img {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+
+    .hotspot {
+        position: absolute;
+        border: none;
+        background: transparent;
+        cursor: pointer;
+        padding: 0;
+    }
+
+    #overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.85);
+        z-index: 10;
+        overflow: auto;
+        padding: 20px;
+        box-sizing: border-box;
+    }
+
+    #detailImage {
+        max-width: 100%;
+        max-height: 85vh;
+        margin-top: 30px;
+    }
+
+    #closeButton {
+        color: white;
+        font-size: 30px;
+        border: none;
+        background: none;
+        cursor: pointer;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="table-container">
+
+    <!-- ベースとなる会計報告画像 -->
+    <img src="shushi_11.png" alt="会計報告">
+
+    <!-- 平泉 文部大臣杯エントリー費 -->
+    <button class="hotspot"
+        style="left:9.4%; top:57.6%; width:26.7%; height:2.1%;"
+        onclick="showImage('images/5000.jpg')"
+        aria-label="平泉 文部大臣杯エントリー費">
+    </button>
+
+    <!-- 会長杯 エントリー費 -->
+    <button class="hotspot"
+        style="left:9.4%; top:59.7%; width:26.7%; height:2.1%;"
+        onclick="showImage('images/10000_11.jpg')"
+        aria-label="会長杯 エントリー費">
+    </button>
+
+    <!-- 下村 熊本オープンエントリー費 -->
+    <button class="hotspot"
+        style="left:9.4%; top:61.8%; width:26.7%; height:2.1%;"
+        onclick="showImage('images/22500_11.jpg')"
+        aria-label="下村 熊本オープンエントリー費">
+    </button>
+
+</div>
+
+<!-- 詳細画像表示画面 -->
+<div id="overlay">
+
+    <button id="closeButton" onclick="closeImage()">
+        × 閉じる
+    </button>
+
+    <br>
+
+    <img id="detailImage" src="" alt="詳細画像">
+
+</div>
+
+<script>
+
+function showImage(src) {
+    document.getElementById("detailImage").src = src;
+    document.getElementById("overlay").style.display = "block";
+}
+
+function closeImage() {
+    document.getElementById("overlay").style.display = "none";
+    document.getElementById("detailImage").src = "";
+}
+
+</script>
+
+</body>
+</html>
